@@ -194,26 +194,12 @@ function checkout(){
     "\n\nPlease confirm my order.";
 
 
+ const whatsappURL =
+  "https://api.whatsapp.com/send?phone=923490936264&text=" +
+  encodeURIComponent(message);
+
+window.location.href = whatsappURL;
    
-const encodedMessage = encodeURIComponent(message);
-
-const whatsappWeb =
-  "https://wa.me/923490936264?text=" + encodedMessage;
-
-if (/Android/i.test(navigator.userAgent)) {
-  const intentURL =
-    "intent://send?phone=923490936264&text=" +
-    encodedMessage +
-    "#Intent;scheme=whatsapp;" +
-    "action=android.intent.action.VIEW;" +
-    "category=android.intent.category.BROWSABLE;" +
-    "S.browser_fallback_url=" +
-    encodeURIComponent(whatsappWeb) +
-    ";end";
-
-  window.location.href = intentURL;
-} else {
-  window.location.href = whatsappWeb;
 }
 
 renderProducts();
