@@ -200,16 +200,6 @@ function checkout(){
   window.open(whatsappURL, "_blank");
 }
 
-const name=prompt("Enter your full name:");
-if(!name||!name.trim())return;
-const phone=prompt("Enter your phone number:");
-if(!phone||!phone.trim())return;
-const address=prompt("Enter your delivery address:");
-if(!address||!address.trim())return;
-const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-alert("Order summary\nName: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\nTotal: Rs. "+total.toLocaleString("en-PK")+"\n\nThis is a demo checkout. No payment or order has been submitted.");
-}
-
 renderProducts();
 renderCart();
 </script>
