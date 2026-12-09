@@ -193,11 +193,13 @@ function checkout(){
     "\n\nTotal: Rs. " + total +
     "\n\nPlease confirm my order.";
 
-  const whatsappURL =
-    "https://wa.me/923490936264?text=" +
-    encodeURIComponent(message);
 
- window.location.href = whatsappURL;
+ const whatsappURL =
+  "https://api.whatsapp.com/send?phone=923490936264&text=" +
+  encodeURIComponent(message);
+
+window.location.href = whatsappURL;
+
 }
 
 renderProducts();
