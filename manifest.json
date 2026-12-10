@@ -1,0 +1,24 @@
+
+{
+  "name": "ShopNexa - Pakistan Online Shopping",
+  "short_name": "ShopNexa",
+  "description": "Shop quality products online in Pakistan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101d42",
+  "theme_color": "#101d42",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
