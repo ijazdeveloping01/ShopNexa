@@ -29,9 +29,49 @@ a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
 
-.topline{background:#08090b;color:#fff;padding:9px 4%;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:12px}
-.topline .perks{display:flex;gap:24px;flex-wrap:wrap}
-.topline b{color:#e8c875}
+.topline{
+  background:linear-gradient(90deg,#08090b,#282116,#08090b);
+  color:#fff;
+  height:40px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  white-space:nowrap;
+  border-bottom:1px solid #8d6a2d;
+  font-size:12px;
+  position:relative;
+}
+.topline .ticker-track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  flex-shrink:0;
+  animation:shopNexaTicker 30s linear infinite;
+}
+.topline:hover .ticker-track{animation-play-state:paused}
+.topline .ticker-group{
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+.topline .ticker-item{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:0 27px;
+  color:#f7f1e4;
+  font-weight:600;
+  letter-spacing:.25px;
+}
+.topline .ticker-item b{color:#e8c875}
+.topline .ticker-separator{color:#c49a48;font-size:15px}
+@keyframes shopNexaTicker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .topline .ticker-track{animation:none}
+}
 
 .header{background:linear-gradient(110deg,#08090b,#202126 70%,#383024);color:#fff;padding:18px 4%;display:grid;grid-template-columns:auto minmax(220px,1fr) auto;gap:24px;align-items:center}
 .brand{display:flex;align-items:center;gap:10px;min-width:205px}
@@ -171,9 +211,9 @@ button{cursor:pointer}
 .trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 @media(max-width:600px){
-.topline{justify-content:center}
-.topline .perks{justify-content:center;gap:8px 14px}
-.topline .welcome{display:none}
+.topline{height:36px;font-size:11px}
+.topline .ticker-track{animation-duration:24s}
+.topline .ticker-item{padding:0 18px}
 .header{padding:13px 4%;grid-template-columns:1fr auto}
 .brandmark{width:43px;height:43px;font-size:27px}
 .brandname{font-size:25px}
@@ -219,7 +259,34 @@ button{cursor:pointer}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div class="topline"><div class="perks"><span>🚚 Free Delivery all over Pakistan</span><span>🛡️ Secure shopping</span><span>🎧 Customer Support</span></div><div class="welcome">Welcome to <b>ShopNexa!</b> 🇵🇰</div></div>
+<div class="topline" aria-label="ShopNexa announcements">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="ticker-item">🇵🇰 <b>Welcome to ShopNexa</b></span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🛍️ Exclusive Shopping Deals</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🚚 Delivery Across Pakistan</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🎧 Customer Support</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">✨ Shop Smart, Live Better</span>
+      <span class="ticker-separator">✦</span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item">🇵🇰 <b>Welcome to ShopNexa</b></span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🛍️ Exclusive Shopping Deals</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🚚 Delivery Across Pakistan</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">🎧 Customer Support</span>
+      <span class="ticker-separator">✦</span>
+      <span class="ticker-item">✨ Shop Smart, Live Better</span>
+      <span class="ticker-separator">✦</span>
+    </div>
+  </div>
+</div>
 <header class="header">
   <a class="brand" href="#home"><div class="brandmark">S</div><div><div class="brandname">Shop<span>Nexa</span></div><div class="tagline">Shop Smart, Live Better</div></div></a>
   <form class="searchbar" onsubmit="event.preventDefault();searchNow()"><input id="search" placeholder="Search for phones, laptops, watches..."><button type="submit">Search</button></form>
