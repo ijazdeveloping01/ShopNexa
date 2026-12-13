@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | ShopNexa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7fc;color:#17233f}
+header{background:#101d42;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#55d5ff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+main{max-width:800px;margin:40px auto;padding:20px}
+.card{background:white;padding:30px;border-radius:15px;box-shadow:0 5px 20px #0001;margin-top:20px}
+h1,h2{color:#1456a0}
+input,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+button{background:#1476cf;color:white;padding:13px 22px;border:0;border-radius:8px;cursor:pointer}
+footer{text-align:center;background:#101d42;color:white;padding:25px;margin-top:50px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ShopNexa</div>
+<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="help.html">Help</a></nav>
+</header>
+<main>
+<div class="card">
+<h1>Contact Us</h1>
+<p>Have a question about an order or product? Contact our support team.</p>
+<h2>WhatsApp Support</h2>
+<p>0349 409 36264</p>
+<a href="https://wa.me/923490936264"><button>Chat on WhatsApp</button></a>
+<h2>Email Support</h2>
+<p>For assistance, contact us through WhatsApp.</p>
+</div>
+<div class="card">
+<h2>Send Us a Message</h2>
+<form onsubmit="sendMessage(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" placeholder="Your Phone Number" required>
+<textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+<button type="submit">Send Message on WhatsApp</button>
+</form>
+</div>
+</main>
+<footer>© 2026 ShopNexa | All Rights Reserved</footer>
+<script>
+function sendMessage(e){
+e.preventDefault();
+const name=document.getElementById("name").value;
+const phone=document.getElementById("phone").value;
+const message=document.getElementById("message").value;
+const text=`Hello ShopNexa!%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AMessage: ${encodeURIComponent(message)}`;
+window.open("https://wa.me/923490936264?text="+text,"_blank");
+}
+</script>
+</body>
+</html>
